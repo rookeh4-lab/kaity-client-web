@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Kaity</title>
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" type="image/svg+xml" href="./assets/kaity-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
+</head>
+<body data-page="dashboard">
+  <!-- Mobile Top Header -->
+  <header class="dash-mobile-bar">
+    <a class="brand-mark" href="./index.html">
+      <img src="./assets/kaity-mark.svg" alt="" width="24" height="24" />
+      <span>kaity</span>
+    </a>
+
+    <button class="mobile-menu-btn" id="dashMobileMenuBtn" type="button" aria-label="Toggle dashboard menu" aria-expanded="false" aria-controls="dashMobileDrawer" style="display:inline-flex;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+  </header>
+
+  <nav class="dash-mobile-drawer" id="dashMobileDrawer" hidden aria-label="Mobile dashboard navigation">
+    <button class="dash-nav-item is-active" type="button" data-dash-tab="overview">Overview</button>
+    <button class="dash-nav-item" type="button" data-dash-tab="download">Download</button>
+    <button class="dash-nav-item" type="button" data-dash-tab="updates">Updates</button>
+    <button class="dash-nav-item" type="button" data-dash-tab="account">Account</button>
+    <button class="dash-nav-item" type="button" data-dash-tab="support">Support</button>
+    <div style="border-top:1px solid var(--border);margin-top:6px;padding-top:10px;display:flex;align-items:center;justify-content:space-between;">
+      <span id="mobileAccountLabel" style="font-size:13px;color:var(--text-muted);">Account</span>
+      <button class="btn btn-secondary btn-sm" id="mobileLogoutBtn" type="button">Sign out</button>
+    </div>
+  </nav>
+
+  <div class="dash-shell">
+    <!-- Desktop Compact Sidebar -->
+    <aside class="dash-sidebar" aria-label="Dashboard sidebar">
+      <div class="dash-sidebar-top">
+        <div class="dash-brand-row">
+          <a class="brand-mark" href="./index.html">
+            <img src="./assets/kaity-mark.svg" alt="" width="24" height="24" />
+            <span>kaity</span>
+          </a>
+        </div>
+
+        <nav class="dash-nav" aria-label="Dashboard sections">
+          <button class="dash-nav-item is-active" type="button" data-dash-tab="overview">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1"/>
+              <rect x="14" y="3" width="7" height="5" rx="1"/>
+              <rect x="14" y="12" width="7" height="9" rx="1"/>
+              <rect x="3" y="16" width="7" height="5" rx="1"/>
+            </svg>
+            <span>Overview</span>
+          </button>
+
+          <button class="dash-nav-item" type="button" data-dash-tab="download">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Download</span>
+          </button>
+
+          <button class="dash-nav-item" type="button" data-dash-tab="updates">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            <span>Updates</span>
+          </button>
+
+          <button class="dash-nav-item" type="button" data-dash-tab="account">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Account</span>
+          </button>
+
+          <button class="dash-nav-item" type="button" data-dash-tab="support">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>Support</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Tidy Account Menu -->
+      <div class="account-menu-wrap">
+        <div class="account-dropdown" id="accountDropdown" hidden role="menu">
+          <a class="account-menu-btn" href="./index.html" role="menuitem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            <span>Product website</span>
+          </a>
+          <button class="account-menu-btn is-danger" id="logoutBtn" type="button" role="menuitem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>Sign out</span>
+          </button>
+        </div>
+
+        <button class="account-trigger" id="accountMenuTrigger" type="button" aria-expanded="false" aria-controls="accountDropdown">
+          <span class="account-avatar" id="sidebarAvatar">K</span>
+          <span class="account-meta">
+            <span class="account-name" id="sidebarUsername">Loading...</span>
+            <span class="account-email" id="sidebarEmail">...</span>
+          </span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="dash-content">
+      <div class="dash-inner">
+        <p class="status-banner" id="dashStatus" role="status" aria-live="polite" hidden style="margin-bottom: 22px;"></p>
+
+        <!-- TAB: OVERVIEW -->
+        <section id="panelOverview" data-dash-panel="overview">
+          <div class="dash-page-head">
+            <h1 class="dash-page-title">Overview</h1>
+            <p class="dash-page-sub" id="welcomeLine">Loading your account...</p>
+          </div>
+
+          <div class="primary-action-strip">
+            <div class="primary-action-copy">
+              <strong id="primaryActionHeading">Kaity Client build</strong>
+              <span id="primaryActionSub">Checking subscription status...</span>
+            </div>
+            <button class="btn btn-primary btn-md" id="overviewPrimaryBtn" type="button">Download client</button>
+          </div>
+
+          <div class="dash-section">
+            <h2 class="dash-section-title">Subscription</h2>
+            <div class="spec-list">
+              <div class="spec-row">
+                <span class="spec-key">Status</span>
+                <span class="spec-val"><span class="badge" id="ovStatusBadge">Checking</span></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Plan</span>
+                <span class="spec-val" id="ovPlan">&mdash;</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">License reference</span>
+                <span class="spec-val"><code id="ovMaskedKey">&mdash;</code></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Expires</span>
+                <span class="spec-val" id="ovExpires">&mdash;</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-section">
+            <h2 class="dash-section-title">Registered machine</h2>
+            <div class="spec-list">
+              <div class="spec-row">
+                <span class="spec-key">Hardware status</span>
+                <span class="spec-val" id="ovDevice">&mdash;</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Latest build</span>
+                <span class="spec-val" id="ovRelease">&mdash;</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: DOWNLOAD -->
+        <section id="panelDownload" data-dash-panel="download" hidden>
+          <div class="dash-page-head">
+            <h1 class="dash-page-title">Download</h1>
+            <p class="dash-page-sub">Generate and download your personalized Kaity Client JAR for Fabric 1.21.11.</p>
+          </div>
+
+          <div class="primary-action-strip">
+            <div class="primary-action-copy">
+              <strong id="dlArtifactName">KaityClient.jar</strong>
+              <span id="dlArtifactMeta">Requires an active license.</span>
+            </div>
+            <button class="btn btn-primary btn-md" id="downloadClientBtn" type="button">Download JAR</button>
+          </div>
+
+          <div class="status-banner is-ok" id="downloadResultBox" hidden style="margin-bottom:26px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <span>Prepared <code id="dlFileBadge"></code></span>
+              <a id="dlDirectLink" href="#" download style="text-decoration:underline;font-weight:500;">Save file again</a>
+            </div>
+            <div style="margin-top:6px;font-size:12px;opacity:0.85;">SHA-256: <code id="dlShaBadge"></code></div>
+          </div>
+
+          <div class="dash-section">
+            <h2 class="dash-section-title">Installation</h2>
+            <div class="spec-list">
+              <div class="spec-row">
+                <span class="spec-key">1. Minecraft &amp; Loader</span>
+                <span class="spec-val">Minecraft 1.21.11 &middot; Fabric 0.19.2 &middot; Java 21</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">2. Mods folder</span>
+                <span class="spec-val">Place the downloaded JAR next to Fabric API in <code>mods/</code></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">3. First launch</span>
+                <span class="spec-val">Your device binds automatically. Press Right Shift in-game.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: UPDATES -->
+        <section id="panelUpdates" data-dash-panel="updates" hidden>
+          <div class="dash-page-head">
+            <h1 class="dash-page-title">Updates</h1>
+            <p class="dash-page-sub">Current approved client release and release notes.</p>
+          </div>
+
+          <div class="release-notes-box">
+            <div class="release-notes-head">
+              <strong id="updTitle">Kaity Client 1.0.2</strong>
+              <span id="updDate">&mdash;</span>
+            </div>
+            <p id="updChangelog">Loading release notes...</p>
+            <div class="dash-action-row" style="margin-top:16px;">
+              <span class="badge" id="updMetaBadge">Minecraft 1.21.11 &middot; Fabric 0.19.2</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: ACCOUNT & SETTINGS -->
+        <section id="panelAccount" data-dash-panel="account" hidden>
+          <div class="dash-page-head">
+            <h1 class="dash-page-title">Account</h1>
+            <p class="dash-page-sub">Manage your account profile, license key redemption, and hardware binding.</p>
+          </div>
+
+          <div class="dash-section">
+            <h2 class="dash-section-title">Profile</h2>
+            <div class="spec-list">
+              <div class="spec-row">
+                <span class="spec-key">Username</span>
+                <span class="spec-val" id="accUsername">&mdash;</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Email</span>
+                <span class="spec-val" id="accEmail">&mdash;</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Account status</span>
+                <span class="spec-val" id="accStatus">&mdash;</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-section" id="redeemSection">
+            <h2 class="dash-section-title">Redeem license key</h2>
+            <form class="redeem-inline" id="redeemForm">
+              <input class="input input-mono" id="redeemKeyInput" type="text" placeholder="KAITY-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required />
+              <button class="btn btn-primary btn-md" id="redeemSubmitBtn" type="submit">Redeem key</button>
+            </form>
+          </div>
+
+          <div class="dash-section">
+            <h2 class="dash-section-title">Hardware binding</h2>
+            <div class="spec-list">
+              <div class="spec-row">
+                <span class="spec-key">Bound machine</span>
+                <span class="spec-val"><code id="accHwid">Awaiting first launch</code></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Self-service reset</span>
+                <span class="spec-val">7-day cooldown between resets</span>
+              </div>
+            </div>
+            <div class="dash-action-row">
+              <button class="btn btn-secondary btn-sm" id="accRefreshBtn" type="button">Refresh status</button>
+              <button class="btn btn-secondary btn-sm" id="accResetHwidBtn" type="button">Reset HWID</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: SUPPORT -->
+        <section id="panelSupport" data-dash-panel="support" hidden>
+          <div class="dash-page-head">
+            <h1 class="dash-page-title">Support</h1>
+            <p class="dash-page-sub">Get help with license activation, HWID resets, or launcher setup.</p>
+          </div>
+
+          <div class="primary-action-strip">
+            <div class="primary-action-copy">
+              <strong>Discord support</strong>
+              <span>Open a support ticket or manage commands directly inside Discord.</span>
+            </div>
+            <a class="btn btn-primary btn-md" id="supportDiscordBtn" href="https://discord.gg/kaityclient" target="_blank" rel="noopener noreferrer">Open Discord</a>
+          </div>
+
+          <div class="dash-section">
+            <h2 class="dash-section-title">Available Discord commands</h2>
+            <div class="spec-list">
+              <div class="spec-row">
+                <span class="spec-key"><code>/download</code></span>
+                <span class="spec-val">Receive your personalized JAR privately in Discord</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key"><code>/license</code></span>
+                <span class="spec-val">Inspect license status and expiration date</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key"><code>/hwid status</code></span>
+                <span class="spec-val">Check bound device state</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key"><code>/hwid reset</code></span>
+                <span class="spec-val">Reset bound device (7-day cooldown)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="./app.js?v=6"></script>
+</body>
+</html>

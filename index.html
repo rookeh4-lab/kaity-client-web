@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaity — Minecraft 1.21.11 PvP Client</title>
+  <meta name="description" content="Kaity Client for Minecraft 1.21.11 (Fabric). Built for modern PvP with automated first-launch device licensing." />
+  <meta name="theme-color" content="#111113" />
+  <link rel="icon" type="image/svg+xml" href="./assets/kaity-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
+</head>
+<body data-page="landing">
+  <div class="top-announce">
+    <span>Kaity 1.0.2 for Fabric 1.21.11</span>
+    <a href="./dashboard.html">Read changelog</a>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand-mark" href="#home">
+        <img src="./assets/kaity-mark.svg" alt="" width="26" height="26" />
+        <span>kaity</span>
+      </a>
+
+      <!-- Floating Rounded Pill Nav -->
+      <nav class="pill-nav" aria-label="Main navigation">
+        <a class="pill-nav-link is-active" href="#home" data-pill-nav="home">Home</a>
+        <a class="pill-nav-link" href="#pricing" data-pill-nav="pricing">Pricing</a>
+        <a class="pill-nav-link" href="#features" data-pill-nav="features">Features</a>
+        <a class="pill-nav-link" href="#pricing" data-discord-link>Discord</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" id="headerAuthLink" href="./login.html">Log in</a>
+        <a class="btn btn-primary btn-sm" id="headerPrimaryBtn" href="#pricing">Get Access</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#home">Home</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#features">Features</a>
+      <a href="#pricing" data-discord-link>Discord</a>
+      <a id="mobileAuthLink" href="./login.html">Log in</a>
+      <a href="./dashboard.html" id="mobileDashLink" hidden>Dashboard</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Pinned Bottom Spec Strip -->
+    <section class="hero" id="home">
+      <div class="hero-main">
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-title">Engineered<br>for control.</h1>
+            <p class="hero-desc">
+              The Fabric 1.21.11 client built for modern PvP. Clean dropdown architecture, responsive modules, and automatic first-launch device binding.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" id="heroPrimaryBtn" href="#pricing">Get Started</a>
+              <a class="btn btn-secondary btn-lg" id="heroAuthBtn" href="./login.html">Customer login</a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <video
+              id="heroTrailer"
+              class="hero-video"
+              src="./assets/kaity-trailer.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            ></video>
+            <button class="video-mute-btn" id="videoMuteBtn" type="button" aria-label="Unmute preview">
+              <svg id="videoMuteIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+                <path d="M22 9l-6 6M16 9l6 6"/>
+              </svg>
+              <span id="videoMuteText">Unmute</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <div class="container hero-strip-inner">
+          <span class="strip-label">Production specifications</span>
+          <div class="strip-items">
+            <span>Minecraft 1.21.11</span>
+            <span>Fabric 0.19.2</span>
+            <span>Auto first-launch HWID</span>
+            <span>Ed25519 session auth</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Echo-Style Interactive Combat Modes -->
+    <section class="section section-alt" id="highlights">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">Combat modes</p>
+          <h2 class="section-heading">Built for the fights other clients skip.</h2>
+          <p class="section-copy">Select a discipline to inspect the modules wired inside the 1.21.11 build.</p>
+        </div>
+
+        <div class="modes-split">
+          <div class="mode-tabs" role="tablist" aria-label="Combat disciplines">
+            <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-mode-tab="crystal">
+              <strong>Crystal &amp; Survival</strong>
+              <span>Placement timing, entity clearing, and offhand recovery.</span>
+            </button>
+            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode-tab="sword">
+              <strong>Sword &amp; Mace</strong>
+              <span>Frame-smoothed tracking, shield disable, and smash swaps.</span>
+            </button>
+            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode-tab="render">
+              <strong>Render &amp; HUD</strong>
+              <span>Restrained silhouettes paired with Module List, Hotkeys, and Target HUD.</span>
+            </button>
+          </div>
+
+          <div class="mode-detail-card" role="tabpanel">
+            <div class="mode-detail-head">
+              <h3 id="modeDetailTitle">Crystal &amp; Survival</h3>
+              <span class="mode-detail-badge" id="modeDetailBadge">Fabric 1.21.11</span>
+            </div>
+            <ul class="mode-module-rows" id="modeDetailList">
+              <li><strong>AutoCrystal</strong><span>Consistent placement &amp; break timing</span></li>
+              <li><strong>CrystalOptimizer</strong><span>Immediate client entity clearing</span></li>
+              <li><strong>AutoInvTotem</strong><span>Controlled inventory offhand refill</span></li>
+              <li><strong>Anchor</strong><span>Auto charge and detonation sequence</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">Features</p>
+          <h2 class="section-heading">Clean dropdown UI. Zero bloat.</h2>
+          <p class="section-copy">Alphabetically ordered categories inside a responsive ClickGUI, isolated behind fail-closed session verification.</p>
+        </div>
+
+        <div class="feature-cards">
+          <article class="feature-card">
+            <div>
+              <div class="feature-card-top">
+                <span class="feature-card-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="M8 9h8M8 13h5"/>
+                  </svg>
+                </span>
+                <span class="feature-card-tag">Right Shift</span>
+              </div>
+              <h3 style="margin-top:16px;">Dropdown ClickGUI</h3>
+              <p>Independent draggable categories, A&ndash;Z sorting, live search, sliders, keybinds, and clean saved profiles.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div>
+              <div class="feature-card-top">
+                <span class="feature-card-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </span>
+                <span class="feature-card-tag">Automatic HWID</span>
+              </div>
+              <h3 style="margin-top:16px;">First-launch binding</h3>
+              <p>Every download embeds a signed single-use credential that registers your hardware on first Minecraft launch.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div>
+              <div class="feature-card-top">
+                <span class="feature-card-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 3"/>
+                  </svg>
+                </span>
+                <span class="feature-card-tag">1.0.2</span>
+              </div>
+              <h3 style="margin-top:16px;">Discord &amp; Web portal</h3>
+              <p>Redeem license keys, reset HWID on a 7-day cooldown, and download personalized JARs from Discord or here.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="steps-row" id="activation">
+          <div class="step-item">
+            <span class="step-num">01</span>
+            <h3>Create account</h3>
+            <p>Register with email verification directly inside the customer portal.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">02</span>
+            <h3>Redeem key</h3>
+            <p>Submit your <code>KAITY-XXXX</code> key in the dashboard or Discord panel.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">03</span>
+            <h3>Drop in mods/</h3>
+            <p>Download your personalized <code>KaityClient-{name}.jar</code> into Fabric 1.21.11.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">04</span>
+            <h3>Launch &amp; play</h3>
+            <p>First launch binds your machine automatically. Press Right Shift to open Kaity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">Pricing</p>
+          <h2 class="section-heading">Pick your plan.</h2>
+          <p class="section-copy">Every license unlocks the full 1.21.11 build, dashboard downloads, and automatic hardware binding.</p>
+        </div>
+
+        <div class="pricing-row">
+          <article class="plan-box">
+            <div>
+              <div class="plan-head">
+                <h3>Weekly</h3>
+              </div>
+              <div class="plan-price">
+                <strong>$4</strong>
+                <span>/ 7 days</span>
+              </div>
+              <ul class="plan-features">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Full Fabric 1.21.11 client</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Web dashboard &amp; Discord downloads</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Automatic HWID binding</span>
+                </li>
+              </ul>
+            </div>
+            <button class="btn btn-secondary btn-block purchase-btn" type="button" data-plan="Weekly" data-price="$4">Select Weekly</button>
+          </article>
+
+          <article class="plan-box is-recommended">
+            <div>
+              <div class="plan-head">
+                <h3>Lifetime</h3>
+                <span class="plan-tag">Best value</span>
+              </div>
+              <div class="plan-price">
+                <strong>$15</strong>
+                <span>/ one-time</span>
+              </div>
+              <ul class="plan-features">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Permanent client access</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>All future 1.21.11 updates</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Self-service 7-day HWID reset</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Priority Discord support</span>
+                </li>
+              </ul>
+            </div>
+            <button class="btn btn-primary btn-block purchase-btn" type="button" data-plan="Lifetime" data-price="$15">Get Lifetime</button>
+          </article>
+
+          <article class="plan-box">
+            <div>
+              <div class="plan-head">
+                <h3>Monthly</h3>
+              </div>
+              <div class="plan-price">
+                <strong>$8</strong>
+                <span>/ 30 days</span>
+              </div>
+              <ul class="plan-features">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Full Fabric 1.21.11 client</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Web dashboard &amp; Discord downloads</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Self-service 7-day HWID reset</span>
+                </li>
+              </ul>
+            </div>
+            <button class="btn btn-secondary btn-block purchase-btn" type="button" data-plan="Monthly" data-price="$8">Select Monthly</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container faq-grid">
+        <div>
+          <p class="section-label">FAQ</p>
+          <h2 class="section-heading">Common questions.</h2>
+          <p class="section-copy" style="margin-bottom:22px;">Need direct help? Open a ticket inside our Discord server.</p>
+          <a class="btn btn-secondary btn-md" href="#pricing" data-discord-link>Join Discord</a>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button class="faq-trigger" type="button" aria-expanded="true">
+              <span>Do I need an external HWID tool?</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <p class="faq-answer">No. Your personalized JAR embeds a signed activation manifest. Launch Minecraft 1.21.11 once and your device binds automatically.</p>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>What loader and Java version are required?</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <p class="faq-answer" hidden>Kaity Client targets Minecraft 1.21.11 on Fabric Loader 0.19.2+ with Fabric API and Java 21.</p>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Can I download updates from the website and Discord?</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <p class="faq-answer" hidden>Yes. Once your key is redeemed, you can download your personalized JAR from either the web dashboard or Discord via /download.</p>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>What happens if I change hardware?</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <p class="faq-answer" hidden>You can perform a self-service HWID reset from the Account tab in your dashboard or /hwid reset in Discord once every 7 days.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="closing-cta">
+      <div class="container">
+        <h2>One key away.</h2>
+        <p>Create your account, redeem your key, and press Right Shift in-game.</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a class="btn btn-primary btn-lg" href="./login.html?mode=signup">Create account</a>
+          <a class="btn btn-secondary btn-lg" href="#pricing" data-discord-link>Open Discord</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand-mark" href="#home">
+          <img src="./assets/kaity-mark.svg" alt="" width="24" height="24" />
+          <span>kaity</span>
+        </a>
+        <p>&copy; 2026 Kaity Client. Built for Fabric 1.21.11.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="./login.html">Customer login</a></li>
+          <li><a href="./dashboard.html">Dashboard</a></li>
+          <li><a href="./login.html?mode=signup">Create account</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="#pricing" data-discord-link>Discord</a></li>
+          <li><a href="https://github.com/rookeh4-lab/Kaity-Client" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Purchase Sheet Modal -->
+  <div class="modal-backdrop" id="purchaseModal" hidden role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="purchaseCloseBtn" type="button" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <h3 class="auth-title" id="purchaseTitle">Lifetime &mdash; $15</h3>
+      <p class="auth-sub" style="margin-bottom: 20px;">Purchase a license key in Discord, then sign in or create an account to redeem and download.</p>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a class="btn btn-primary btn-block" id="purchaseDiscordBtn" href="https://discord.gg/kaityclient" target="_blank" rel="noopener noreferrer">Open Discord</a>
+        <a class="btn btn-secondary btn-block" href="./login.html?mode=signup">Create account &amp; redeem key</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=6"></script>
+</body>
+</html>
