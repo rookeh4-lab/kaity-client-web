@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Kaity Client</title>
+    <meta name="theme-color" content="#050507" />
+    <link rel="icon" type="image/png" href="./assets/kaity-cat.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=30" />
+    <link rel="stylesheet" href="./refresh.css?v=30" />
+  </head>
+  <body data-page="dashboard" class="lite-site orchard-site orchard-dash">
+    <!-- Homepage-Matched Top Header -->
+    <header class="lite-header orchard-dash-header">
+      <div class="lite-container lite-header-inner">
+        <a class="lite-brand" href="./index.html" aria-label="Kaity Client home">
+          <img class="lite-cat-logo" src="./assets/kaity-cat.png" alt="Kaity Client" width="37" height="54" />
+          <span>Kaity Client</span>
+        </a>
+
+        <!-- Gate Navigation Pill (when key is required — matches homepage bar) -->
+        <nav class="lite-nav orchard-nav-pill" id="gateTopbar" aria-label="Portal navigation">
+          <a class="lite-nav-link" href="./index.html#home">Home</a>
+          <a class="lite-nav-link" href="./index.html#gamemodes">Modules</a>
+          <a class="lite-nav-link" href="./index.html#pricing">Pricing</a>
+          <a class="lite-nav-link" href="#" data-discord-link>Discord</a>
+          <a class="lite-nav-link is-active" href="./dashboard.html">Dashboard</a>
+        </nav>
+
+        <!-- Unlocked Dashboard Section Pill (replaces gateTopbar after activation) -->
+        <nav class="lite-nav orchard-nav-pill" id="dashPillNav" hidden aria-label="Dashboard sections">
+          <button class="lite-nav-link is-active" type="button" data-dash-tab="overview">Profile</button>
+          <button class="lite-nav-link" type="button" data-dash-tab="download">Downloads</button>
+          <button class="lite-nav-link" type="button" data-dash-tab="account">Subscription</button>
+          <button class="lite-nav-link" type="button" data-dash-tab="updates">Updates</button>
+          <button class="lite-nav-link" type="button" data-dash-tab="support">Support</button>
+        </nav>
+
+        <div class="lite-header-actions">
+          <div class="sora-user-wrap">
+            <button
+              class="sora-top-pill sora-user-btn"
+              id="accountMenuTrigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="accountDropdown"
+            >
+              <span id="sidebarUsername">Account</span>
+            </button>
+
+            <div class="sora-user-menu orchard-user-menu" id="accountDropdown" hidden role="menu">
+              <div class="sora-menu-meta">
+                <strong id="dropdownUsername">Customer</strong>
+                <span id="sidebarEmail">...</span>
+              </div>
+              <a class="account-menu-btn" href="./index.html" role="menuitem">Back to site</a>
+              <button class="account-menu-btn is-danger" id="logoutBtn" type="button" role="menuitem">
+                Sign out
+              </button>
+            </div>
+          </div>
+
+          <button
+            class="mobile-menu-btn sora-mobile-btn"
+            id="dashMobileMenuBtn"
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="dashMobileDrawer"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <nav class="mobile-drawer" id="dashMobileDrawer" hidden aria-label="Mobile dashboard navigation">
+        <a href="./index.html#home">Home</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <button class="mobile-drawer-tab is-active" type="button" data-dash-tab="overview">Profile</button>
+        <button class="mobile-drawer-tab" type="button" data-dash-tab="download">Downloads</button>
+        <button class="mobile-drawer-tab" type="button" data-dash-tab="account">Subscription</button>
+        <button class="mobile-drawer-tab" type="button" data-dash-tab="updates">Updates</button>
+        <button class="mobile-drawer-tab" type="button" data-dash-tab="support">Support</button>
+        <button class="mobile-drawer-tab is-danger-item" id="mobileLogoutBtn" type="button">Sign out</button>
+      </nav>
+    </header>
+
+    <main class="orchard-dash-main">
+      <div class="lite-container orchard-dash-wrap">
+        <p
+          class="status-banner"
+          id="dashStatus"
+          role="status"
+          aria-live="polite"
+          hidden
+          style="margin-bottom: 20px"
+        ></p>
+
+        <!-- SINGLE CLEAN ROUNDED KEY CARD (GRIM BOX + HOMEPAGE STYLE) -->
+        <section
+          id="activationPanel"
+          class="orchard-key-shell"
+          aria-labelledby="activationTitle"
+          hidden
+        >
+          <div class="orchard-key-card grim-box-card">
+            <div class="orchard-key-top">
+              <img
+                src="./assets/kaity-k-nobg.png"
+                alt="Kaity Client"
+                width="64"
+                height="48"
+              />
+              <h1 id="activationTitle">Welcome to Kaity Client</h1>
+            </div>
+
+            <div class="orchard-key-bottom" id="redeemSection">
+              <form id="redeemForm" class="orchard-key-form">
+                <label class="grim-field-label" for="redeemKeyInput">License key <span>*</span></label>
+                <div class="orchard-key-input-box">
+                  <input
+                    id="redeemKeyInput"
+                    class="orchard-key-input"
+                    type="text"
+                    placeholder="KAITY-XXXX-XXXX-XXXX-XXXX"
+                    autocomplete="off"
+                    spellcheck="false"
+                    autocapitalize="characters"
+                    required
+                  />
+                </div>
+                <button id="redeemSubmitBtn" class="grim-purple-btn orchard-btn-block" type="submit">
+                  Activate
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- UNLOCKED ORCHARD DASHBOARD -->
+        <div class="orchard-unlocked-shell" id="unlockedDashWrap" hidden>
+          <div class="orchard-dash-hero">
+            <div>
+              <div class="sora-name-row">
+                <h1 id="welcomeLine">Customer</h1>
+                <span class="sora-plan-badge" id="ovPlan">Active</span>
+              </div>
+              <p class="sora-joined-sub" id="primaryActionSub">Active Kaity Client account &middot; Minecraft 1.21.11</p>
+            </div>
+
+            <div class="orchard-dash-hero-actions">
+              <button class="orchard-btn orchard-btn-white" id="overviewPrimaryBtn" type="button">
+                Download client
+              </button>
+              <button class="orchard-btn orchard-btn-dark" id="sidebarLogoutBtn" type="button">
+                Sign out
+              </button>
+            </div>
+          </div>
+
+          <div class="orchard-dash-card">
+            <!-- TAB: PROFILE (OVERVIEW) -->
+            <section id="panelOverview" data-dash-panel="overview">
+              <div class="sora-pane-head">
+                <h2>Profile</h2>
+                <p>Your account identity, license reference, and hardware binding.</p>
+              </div>
+
+              <div class="sora-field-group">
+                <label class="sora-field-label">Display name</label>
+                <div class="sora-field-box orchard-field-box">
+                  <span id="accUsername">&mdash;</span>
+                </div>
+                <p class="sora-field-hint">How you show up inside the client and personalized JAR filename.</p>
+              </div>
+
+              <div class="sora-field-group">
+                <label class="sora-field-label">License Key Reference</label>
+                <div class="sora-field-box orchard-field-box sora-field-revealable">
+                  <span class="sora-secret-val is-blurred" id="ovMaskedKey">&mdash;</span>
+                  <button class="sora-reveal-btn" type="button" data-reveal-target="ovMaskedKey">
+                    Click to reveal
+                  </button>
+                </div>
+                <p class="sora-field-hint">Your current active license reference.</p>
+              </div>
+
+              <div class="sora-field-group">
+                <label class="sora-field-label">HWID</label>
+                <div class="sora-field-box orchard-field-box sora-field-revealable">
+                  <span class="sora-secret-val is-blurred" id="ovDevice">Awaiting first launch</span>
+                  <button class="sora-reveal-btn" type="button" data-reveal-target="ovDevice">
+                    Click to reveal
+                  </button>
+                </div>
+                <p class="sora-field-hint">The machine your client is bound to. Automatically binds on first launch.</p>
+              </div>
+
+              <div class="sora-quick-bar">
+                <button class="orchard-btn orchard-btn-dark" type="button" data-jump-tab="download">
+                  Go to Downloads
+                </button>
+                <button class="orchard-btn orchard-btn-dark" type="button" data-jump-tab="account">
+                  Manage HWID
+                </button>
+              </div>
+            </section>
+
+            <!-- TAB: DOWNLOADS -->
+            <section id="panelDownload" data-dash-panel="download" hidden>
+              <div class="sora-pane-head">
+                <h2>Downloads</h2>
+                <p>Build and download your personalized Kaity Client JAR for Fabric 1.21.11.</p>
+              </div>
+
+              <div class="sora-field-group">
+                <label class="sora-field-label">Personalized Build</label>
+                <div class="sora-field-box orchard-field-box sora-field-revealable">
+                  <span><strong id="dlArtifactName">KaityClient.jar</strong> &middot; <span id="dlArtifactMeta" style="color:var(--text-muted)">Ready</span></span>
+                  <button class="orchard-btn orchard-btn-white orchard-btn-sm" id="downloadClientBtn" type="button">
+                    Download JAR
+                  </button>
+                </div>
+              </div>
+
+              <div class="status-banner is-ok" id="downloadResultBox" hidden style="margin-bottom: 22px">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+                  <span>Prepared <code id="dlFileBadge"></code></span>
+                  <a id="dlDirectLink" href="#" download style="text-decoration: underline; font-weight: 500">Save file again</a>
+                </div>
+                <div style="margin-top: 6px; font-size: 12px; opacity: 0.85">
+                  SHA-256: <code id="dlShaBadge"></code>
+                </div>
+              </div>
+
+              <div class="sora-field-group" style="margin-bottom: 0">
+                <label class="sora-field-label">Installation Steps</label>
+                <div class="spec-list">
+                  <div class="spec-row">
+                    <span class="spec-key">1. Loader &amp; Java</span>
+                    <span class="spec-val">Minecraft 1.21.11 &middot; Fabric 0.19.2 &middot; Java 21</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">2. Mods Folder</span>
+                    <span class="spec-val">Place the JAR next to Fabric API in <code>mods/</code></span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">3. Open ClickGUI</span>
+                    <span class="spec-val">Auto-binds on first launch. Press Right Shift in-game.</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB: SUBSCRIPTION & HWID RESET -->
+            <section id="panelAccount" data-dash-panel="account" hidden>
+              <div class="sora-pane-head">
+                <h2>Subscription</h2>
+                <p>Account email, expiration status, and hardware binding controls.</p>
+              </div>
+
+              <div class="sora-field-group">
+                <label class="sora-field-label">Account Email</label>
+                <div class="sora-field-box orchard-field-box"><span id="accEmail">&mdash;</span></div>
+              </div>
+
+              <div class="sora-field-group" style="margin-bottom: 0">
+                <label class="sora-field-label">Status &amp; Expiration</label>
+                <div class="spec-list">
+                  <div class="spec-row">
+                    <span class="spec-key">Status</span>
+                    <span class="spec-val"><span class="badge" id="ovStatusBadge">Active</span></span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">Expires</span>
+                    <span class="spec-val" id="ovExpires">&mdash;</span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">Bound Device</span>
+                    <span class="spec-val"><code id="accHwid">Awaiting first launch</code></span>
+                  </div>
+                  <div class="spec-row">
+                    <span class="spec-key">Latest Build</span>
+                    <span class="spec-val" id="ovRelease">1.1.11+mc1.21.11</span>
+                  </div>
+                </div>
+                <div class="dash-action-row" style="margin-top: 16px">
+                  <button class="orchard-btn orchard-btn-dark orchard-btn-sm" id="accRefreshBtn" type="button">
+                    Refresh status
+                  </button>
+                  <button class="orchard-btn orchard-btn-dark orchard-btn-sm" id="accResetHwidBtn" type="button">
+                    Reset HWID (7d cooldown)
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB: UPDATES -->
+            <section id="panelUpdates" data-dash-panel="updates" hidden>
+              <div class="sora-pane-head">
+                <h2>Updates</h2>
+                <p>Current verified production release and changelog.</p>
+              </div>
+
+              <div class="sora-field-box orchard-field-box release-notes-box" style="display: block; height: auto; padding: 20px">
+                <div class="release-notes-head">
+                  <strong id="updTitle">Kaity Client</strong>
+                  <span id="updDate">&mdash;</span>
+                </div>
+                <p id="updChangelog" style="margin: 10px 0 14px">Loading release notes...</p>
+                <span class="badge" id="updMetaBadge">Minecraft 1.21.11 &middot; Fabric 0.19.2</span>
+              </div>
+            </section>
+
+            <!-- TAB: SUPPORT -->
+            <section id="panelSupport" data-dash-panel="support" hidden>
+              <div class="sora-pane-head">
+                <h2>Support</h2>
+                <p>Open a support ticket or manage licenses directly in Discord.</p>
+              </div>
+
+              <div class="sora-field-group" style="margin-bottom: 0">
+                <div class="sora-field-box orchard-field-box sora-field-revealable">
+                  <span>Join the official Kaity Discord server</span>
+                  <a
+                    class="orchard-btn orchard-btn-white orchard-btn-sm"
+                    id="supportDiscordBtn"
+                    href="https://discord.gg/kaityclient"
+                    data-discord-link
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open Discord ↗
+                  </a>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="./app.js?v=30"></script>
+    <script src="./refresh.js?v=30"></script>
+  </body>
+</html>

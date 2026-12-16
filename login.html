@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — Kaity Client</title>
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" type="image/png" href="./assets/kaity-cat.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=30" />
+    <link rel="stylesheet" href="./refresh.css?v=30" />
+  </head>
+  <body class="lite-site orchard-site auth-page" data-page="login">
+    <header class="lite-header orchard-auth-header">
+      <div class="lite-container lite-header-inner">
+        <a class="lite-brand" href="./index.html" aria-label="Kaity Client home">
+          <img class="lite-cat-logo" src="./assets/kaity-cat.png" alt="Kaity Client" width="37" height="54" />
+          <span>Kaity Client</span>
+        </a>
+
+        <nav class="lite-nav orchard-nav-pill" aria-label="Main navigation">
+          <a class="lite-nav-link" href="./index.html#home">Home</a>
+          <a class="lite-nav-link" href="./index.html#gamemodes">Modules</a>
+          <a class="lite-nav-link" href="./index.html#pricing">Pricing</a>
+          <a class="lite-nav-link" href="#" data-discord-link>Discord</a>
+          <a class="lite-nav-link is-active" href="./login.html">Sign In</a>
+        </nav>
+
+        <div class="lite-header-actions">
+          <a class="lite-pill-btn" href="./index.html">Back to site</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-shell">
+      <section class="lite-login-card orchard-card" aria-labelledby="authHeading">
+        <div class="lite-login-head">
+          <img
+            src="./assets/kaity-k-nobg.png"
+            alt="Kaity K+"
+            width="60"
+            height="45"
+            style="display: block; margin: 0 auto 14px"
+          />
+          <h1 class="lite-login-title" id="authHeading">Welcome to Kaity Client</h1>
+          <p class="lite-login-sub" id="authSubtitle">
+            Login to manage your licenses
+          </p>
+        </div>
+
+        <p
+          class="status-banner"
+          id="authStatus"
+          role="status"
+          aria-live="polite"
+          hidden
+          style="margin-bottom: 18px"
+        ></p>
+
+        <!-- View 1: Sign In -->
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="field">
+            <label class="grim-field-label" for="loginIdentifier">E-mail <span>*</span></label>
+            <input
+              class="orchard-key-input"
+              id="loginIdentifier"
+              type="text"
+              autocomplete="username"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label class="grim-field-label" for="loginPassword">Password <span>*</span></label>
+              <button class="field-link" id="openForgotBtn" type="button">Forgot password?</button>
+            </div>
+            <div class="input-wrap">
+              <input
+                class="orchard-key-input input-has-toggle"
+                id="loginPassword"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                required
+              />
+              <button
+                class="password-toggle"
+                type="button"
+                data-toggle-pw="loginPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="grim-purple-btn orchard-btn-block" id="loginSubmitBtn" type="submit">
+            Login
+          </button>
+        </form>
+
+        <!-- View 2: Create Account -->
+        <form class="auth-form" id="signupForm" hidden novalidate>
+          <div class="field">
+            <label class="field-label" for="signupUsername">Username</label>
+            <input
+              class="input lite-input"
+              id="signupUsername"
+              type="text"
+              autocomplete="username"
+              placeholder="Display name (3–24 characters)"
+              minlength="3"
+              maxlength="24"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="signupEmail">Email</label>
+            <input
+              class="input lite-input"
+              id="signupEmail"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="signupPassword">Password</label>
+            <div class="input-wrap">
+              <input
+                class="input input-has-toggle lite-input"
+                id="signupPassword"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Minimum 8 characters"
+                minlength="8"
+                required
+              />
+              <button
+                class="password-toggle"
+                type="button"
+                data-toggle-pw="signupPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="grim-purple-btn orchard-btn-block" id="signupSubmitBtn" type="submit">
+            Send verification code
+          </button>
+        </form>
+
+        <!-- View 3: Verify Email Code -->
+        <form class="auth-form" id="verifyForm" hidden novalidate>
+          <div class="field">
+            <label class="grim-field-label" for="verifyCodeInput">Verification code <span>*</span></label>
+            <input
+              class="orchard-key-input input-otp"
+              id="verifyCodeInput"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              placeholder="000000"
+              maxlength="8"
+              required
+            />
+          </div>
+
+          <button class="grim-purple-btn orchard-btn-block" id="verifySubmitBtn" type="submit">
+            Verify email
+          </button>
+
+          <div style="display: flex; justify-content: space-between; font-size: 13px">
+            <button class="inline-action-btn" id="resendCodeBtn" type="button">Resend code</button>
+            <button class="inline-action-btn" id="verifyBackBtn" type="button">Back</button>
+          </div>
+        </form>
+
+        <!-- View 4: Forgot Password -->
+        <form class="auth-form" id="forgotForm" hidden novalidate>
+          <div class="field">
+            <label class="grim-field-label" for="forgotEmail">E-mail <span>*</span></label>
+            <input
+              class="orchard-key-input"
+              id="forgotEmail"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          <button class="grim-purple-btn orchard-btn-block" id="forgotSubmitBtn" type="submit">
+            Send reset link
+          </button>
+        </form>
+
+        <!-- View 5: Set New Password -->
+        <form class="auth-form" id="resetPasswordForm" hidden novalidate>
+          <div class="field">
+            <label class="grim-field-label" for="newPasswordInput">New password <span>*</span></label>
+            <div class="input-wrap">
+              <input
+                class="orchard-key-input input-has-toggle"
+                id="newPasswordInput"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Minimum 8 characters"
+                minlength="8"
+                required
+              />
+              <button
+                class="password-toggle"
+                type="button"
+                data-toggle-pw="newPasswordInput"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="grim-purple-btn orchard-btn-block" id="resetPasswordBtn" type="submit">
+            Update password
+          </button>
+        </form>
+
+        <div class="auth-footer" id="authFooter">
+          <span id="authFooterPrompt">Don't have an account?</span>
+          <button class="inline-action-btn" id="authSwitchModeBtn" type="button" style="color: #a78bfa">Create one</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js?v=30"></script>
+    <script src="./refresh.js?v=30"></script>
+  </body>
+</html>

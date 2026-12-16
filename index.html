@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kaity Client — The best ghost client for Minecraft.</title>
+    <meta
+      name="description"
+      content="Stealth by design. Best performance. Every gamemode covered. Built for Minecraft 1.21.11 (Fabric)."
+    />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" href="./assets/kaity-cat.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=30" />
+    <link rel="stylesheet" href="./refresh.css?v=30" />
+    <script defer src="./app.js?v=30"></script>
+    <script defer src="./refresh.js?v=30"></script>
+  </head>
+  <body data-page="landing" class="lite-site orchard-site">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Clean Floating Pill Header (hides automatically when scrolling down) -->
+    <header class="lite-header" id="siteHeader">
+      <div class="lite-container lite-header-inner">
+        <a class="lite-brand" href="#home" aria-label="Kaity Client home">
+          <img class="lite-cat-logo" src="./assets/kaity-cat.png" alt="Kaity Client" width="37" height="54" />
+          <span>Kaity Client</span>
+        </a>
+
+        <nav class="lite-nav orchard-nav-pill" aria-label="Main navigation">
+          <a class="lite-nav-link is-active" href="#home" data-pill-nav="home">Home</a>
+          <a class="lite-nav-link" href="#gamemodes" data-pill-nav="gamemodes">Modules</a>
+          <a class="lite-nav-link" href="#pricing" data-pill-nav="pricing">Pricing</a>
+          <a class="lite-nav-link" href="#" data-discord-link>Discord</a>
+          <a class="lite-nav-link" href="./dashboard.html">Dashboard</a>
+        </nav>
+
+        <div class="lite-header-actions">
+          <a class="lite-pill-btn" id="headerAuthLink" href="./login.html">Sign In</a>
+          <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-drawer" id="mobileDrawer" hidden>
+        <a href="#home">Home</a>
+        <a href="#gamemodes">Modules</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#" data-discord-link>Discord</a>
+        <a id="mobileAuthLink" href="./login.html">Sign In</a>
+        <a id="mobileDashLink" href="./dashboard.html" hidden>Dashboard</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ORCHARD-STYLE SPLIT HERO WITH LIVE CLICKGUI PREVIEW -->
+      <section class="orchard-hero lite-container" id="home">
+        <div class="orchard-hero-grid">
+          <div class="orchard-hero-copy">
+            <h1 class="orchard-wordmark">KAITY</h1>
+            <p class="orchard-tagline">Rooted in precision. Built for 1.21.11.</p>
+
+            <div class="orchard-ctas">
+              <a class="orchard-btn orchard-btn-white" id="heroPrimaryBtn" href="#pricing">
+                Get Kaity
+              </a>
+              <a class="orchard-btn orchard-btn-dark" id="heroAuthBtn" href="#gamemodes">
+                See why
+              </a>
+            </div>
+          </div>
+
+          <div class="orchard-hero-visual">
+            <div class="orchard-gui-stage">
+              <div class="orchard-gui-frame orchard-gui-nobg">
+                <img
+                  id="heroGuiImg"
+                  class="orchard-gui-preview"
+                  src="./assets/kaity-gui-round.png"
+                  alt="Kaity Client Rounded ClickGUI interface with Combat, Sword, Render, Movement, and Client categories"
+                  width="889"
+                  height="347"
+                />
+              </div>
+              <div class="gui-style-switch" role="tablist" aria-label="ClickGUI style">
+                <button
+                  type="button"
+                  class="gui-style-btn is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-gui-style="round"
+                  data-src="./assets/kaity-gui-round.png"
+                  data-w="889"
+                  data-h="347"
+                  data-alt="Kaity Client Rounded ClickGUI interface with Combat, Sword, Render, Movement, and Client categories"
+                >
+                  Round GUI
+                </button>
+                <button
+                  type="button"
+                  class="gui-style-btn"
+                  role="tab"
+                  aria-selected="false"
+                  data-gui-style="classic"
+                  data-src="./assets/kaity-gui-only.png"
+                  data-w="934"
+                  data-h="404"
+                  data-alt="Kaity Client Classic ClickGUI interface with Combat, Movement, Render, Visuals, and Client categories"
+                >
+                  Classic GUI
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Centered Kaity Old K+ Logo (drops from top like a heavy stone on scroll) -->
+        <div class="stone-drop-stage" id="stoneDropStage" aria-label="Kaity Client emblem">
+          <img
+            class="stone-drop-logo"
+            id="stoneDropLogo"
+            src="./assets/kaity-k-nobg.png"
+            alt="Kaity K+"
+            width="160"
+            height="118"
+          />
+          <div class="stone-drop-shadow" id="stoneDropShadow" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- PICK YOUR GAMEMODE (CLEAN 3-CARD SECTION) -->
+      <section class="lite-section lite-container" id="gamemodes">
+        <div class="lite-sec-head">
+          <p class="lite-eyebrow">MODULES</p>
+          <h2>Pick your gamemode.</h2>
+          <p>Crystal, sword, or mace. Click any module chip to preview it in action.</p>
+        </div>
+
+        <div class="gamemode-grid">
+          <article class="gamemode-card" data-combat-card>
+            <div class="gamemode-media">
+              <video
+                class="gamemode-video"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                poster="./assets/scene-crystal.jpg"
+                src="./assets/clips/autocrystal.mp4"
+                data-mode-video
+              ></video>
+              <span class="gamemode-badge">
+                <i></i>
+                <span data-active-module>AutoCrystal</span>
+              </span>
+            </div>
+            <div class="gamemode-body">
+              <h3>Crystal PvP</h3>
+              <p data-mode-copy>Synchronized placement and breaking so you stay focused on positioning.</p>
+              <div class="gamemode-tags" role="tablist" aria-label="Crystal modules">
+                <button
+                  class="gamemode-card-tag is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-module="AutoCrystal"
+                  data-clip="./assets/clips/autocrystal.mp4"
+                  data-copy="Synchronized placement and breaking so you stay focused on positioning."
+                >
+                  AutoCrystal
+                </button>
+                <button
+                  class="gamemode-card-tag"
+                  role="tab"
+                  aria-selected="false"
+                  data-module="AutoInvTotem"
+                  data-clip="./assets/clips/autoinvtotem.mp4"
+                  data-copy="Automated offhand and inventory totem management under pressure."
+                >
+                  AutoInvTotem
+                </button>
+                <button
+                  class="gamemode-card-tag"
+                  role="tab"
+                  aria-selected="false"
+                  data-module="ClickAnchor"
+                  data-clip="./assets/clips/clickanchor.mp4"
+                  data-copy="Fast one-click respawn anchor charging and detonation timing."
+                >
+                  ClickAnchor
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="gamemode-card" data-combat-card>
+            <div class="gamemode-media">
+              <video
+                class="gamemode-video"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                poster="./assets/scene-sword.jpg"
+                src="./assets/clips/triggerbot.mp4"
+                data-mode-video
+              ></video>
+              <span class="gamemode-badge">
+                <i></i>
+                <span data-active-module>TriggerBot</span>
+              </span>
+            </div>
+            <div class="gamemode-body">
+              <h3>Sword PvP</h3>
+              <p data-mode-copy>Clean aim easing and cooldown-aware swings that look natural.</p>
+              <div class="gamemode-tags" role="tablist" aria-label="Sword modules">
+                <button
+                  class="gamemode-card-tag is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-module="TriggerBot"
+                  data-clip="./assets/clips/triggerbot.mp4"
+                  data-copy="Clean aim easing and cooldown-aware swings that look natural."
+                >
+                  TriggerBot
+                </button>
+                <button
+                  class="gamemode-card-tag"
+                  role="tab"
+                  aria-selected="false"
+                  data-module="AimAssist"
+                  data-clip="./assets/clips/aimassist.mp4"
+                  data-copy="Smooth frame-rate-independent crosshair easing inside your FOV."
+                >
+                  AimAssist
+                </button>
+                <button
+                  class="gamemode-card-tag"
+                  role="tab"
+                  aria-selected="false"
+                  data-module="ShieldBreaker"
+                  data-clip="./assets/clips/shieldbreaker.mp4"
+                  data-copy="Fast axe swap timing when opponents hold a shield."
+                >
+                  ShieldBreaker
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="gamemode-card" data-combat-card>
+            <div class="gamemode-media">
+              <video
+                class="gamemode-video"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                poster="./assets/scene-render.jpg"
+                src="./assets/clips/automace.mp4"
+                data-mode-video
+              ></video>
+              <span class="gamemode-badge">
+                <i></i>
+                <span data-active-module>AutoMace</span>
+              </span>
+            </div>
+            <div class="gamemode-body">
+              <h3>Mace PvP</h3>
+              <p data-mode-copy>Wind-charge aerial bounces paired with instant descending mace smashes.</p>
+              <div class="gamemode-tags" role="tablist" aria-label="Mace modules">
+                <button
+                  class="gamemode-card-tag is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-module="AutoMace"
+                  data-clip="./assets/clips/automace.mp4"
+                  data-copy="Wind-charge aerial bounces paired with instant descending mace smashes."
+                >
+                  AutoMace
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PRICING SECTION -->
+      <section class="lite-section lite-container" id="pricing">
+        <div class="lite-sec-head">
+          <p class="lite-eyebrow">PRICING PLANS</p>
+          <h2>Choose your plan.</h2>
+          <p>Transparent pricing with instant key delivery and automated HWID binding.</p>
+        </div>
+
+        <div class="lite-pricing-grid">
+          <article class="lite-plan-card">
+            <div class="lite-plan-body">
+              <div class="lite-plan-head">
+                <h3>Weekly</h3>
+                <p>Testing out the client or prepping for an event? Start with a full 7-day license.</p>
+              </div>
+              <div class="lite-price"><strong>4 USD</strong><span>/ 7 days</span></div>
+              <ul class="lite-plan-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fabric 1.21.11</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Regular Updates</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Automated HWID</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Web &amp; Discord Delivery</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Standard Support</span></li>
+              </ul>
+            </div>
+            <button
+              class="lite-plan-cta lite-plan-cta-dark purchase-btn"
+              type="button"
+              data-plan="Weekly"
+              data-price="$4"
+            >
+              Buy Now
+            </button>
+          </article>
+
+          <article class="lite-plan-card is-featured">
+            <div class="lite-plan-body">
+              <div class="lite-plan-head">
+                <h3>Lifetime</h3>
+                <p>Don't want to worry about renewing your subscription? Choose Lifetime and enjoy Kaity Client forever!</p>
+              </div>
+              <div class="lite-price"><strong>15 USD</strong><span>/ lifetime</span></div>
+              <ul class="lite-plan-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Permanent Access</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Regular Updates</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fabric 1.21.11</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Priority Support</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Beta Updates</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Contact with Developer</span></li>
+              </ul>
+            </div>
+            <button
+              class="lite-plan-cta lite-plan-cta-white purchase-btn"
+              type="button"
+              data-plan="Lifetime"
+              data-price="$15"
+            >
+              Buy Now
+            </button>
+          </article>
+
+          <article class="lite-plan-card">
+            <div class="lite-plan-body">
+              <div class="lite-plan-head">
+                <h3>Monthly</h3>
+                <p>Flexible month-to-month access with every module, build update, and HWID reset included.</p>
+              </div>
+              <div class="lite-price"><strong>8 USD</strong><span>/ 30 days</span></div>
+              <ul class="lite-plan-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fabric 1.21.11</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Regular Updates</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Automated HWID</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>7-Day HWID Resets</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Priority Support</span></li>
+              </ul>
+            </div>
+            <button
+              class="lite-plan-cta lite-plan-cta-dark purchase-btn"
+              type="button"
+              data-plan="Monthly"
+              data-price="$8"
+            >
+              Buy Now
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lite-footer">
+      <div class="lite-container lite-footer-inner">
+        <span class="lite-footer-copy">&copy; 2026 Kaity Client. All rights reserved.</span>
+        <nav class="lite-footer-links" aria-label="Footer navigation">
+          <a href="#gamemodes">Modules</a>
+          <a href="#pricing">Pricing</a>
+          <a href="./dashboard.html">Dashboard</a>
+          <a href="./login.html">Sign In</a>
+          <a href="#" data-discord-link>Discord</a>
+          <a href="https://github.com/rookeh4-lab/Kaity-Client" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog id="purchaseModal" class="purchase-dialog">
+      <button id="purchaseCloseBtn" class="dialog-close" aria-label="Close">×</button>
+      <span class="lite-eyebrow">KAITY CLIENT</span>
+      <h2 id="purchaseTitle">Lifetime — $15</h2>
+      <p>Get your license key in Discord, then sign in and select Kaity Client in your dashboard to unlock downloads.</p>
+      <a
+        id="purchaseDiscordBtn"
+        class="lite-btn lite-btn-primary lite-btn-block"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open Discord
+      </a>
+      <a class="understated-link" href="./dashboard.html">
+        Already have a key? Open Dashboard
+      </a>
+    </dialog>
+  </body>
+</html>
