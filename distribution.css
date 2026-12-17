@@ -1,0 +1,40 @@
+.distribution-form { display: grid; gap: 12px; }
+.distribution-version { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; }
+.distribution-version select, .distribution-form input:not([type=file]) {
+  min-width: 0; padding: 12px 14px; border: 1px solid #38383e; border-radius: 8px;
+  color: #eeeef0; background: #202025; font: inherit; color-scheme: dark;
+}
+.distribution-version span, .distribution-drop span, .distribution-file span, .distribution-device p,
+.distribution-status-grid dt { color: #b0b0b8; font-size: .875rem; }
+.distribution-availability { color: #b0b0b8; font-size: .875rem; }
+.distribution-drop {
+  position: relative; display: grid; min-height: 175px; align-content: center; justify-items: center;
+  gap: 8px; text-align: center; padding: 24px; border: 1px dashed #575760;
+  border-radius: 12px; background: #19191d; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.distribution-drop:hover, .distribution-drop:focus-within, .distribution-drop.is-dragging {
+  background: #24242a; border-color: #b4b4c2;
+}
+.distribution-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.distribution-file { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 13px 15px; border: 1px solid #333338; border-radius: 8px; }
+.distribution-file strong { display: block; overflow-wrap: anywhere; }
+.distribution-action { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.distribution-feedback { min-height: 1.4em; margin: 0; }
+.distribution-feedback[data-error="true"] { color: #ffadaa; }
+.distribution-device { border-top: 1px solid #333338; padding-top: 24px; margin-top: 28px; }
+.distribution-device h2 { margin-bottom: 18px; }
+.distribution-device form { max-width: 32rem; }
+#deviceFeedback { margin-top: 12px; }
+.distribution-status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.distribution-status-grid dd { margin: 5px 0 0; }
+.distribution-form [hidden] { display: none; }
+#legacyDownload { margin-top: 20px; }
+.distribution-link { margin-top: 20px; }
+.distribution-link form { margin-top: 12px; }
+@media (max-width: 560px) {
+  .distribution-version { grid-template-columns: 1fr; gap: 8px; }
+  .distribution-status-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .distribution-drop { transition: none; } }

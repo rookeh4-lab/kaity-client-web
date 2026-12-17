@@ -14,6 +14,7 @@
     />
     <link rel="stylesheet" href="./styles.css?v=30" />
     <link rel="stylesheet" href="./refresh.css?v=30" />
+    <link rel="stylesheet" href="./distribution.css?v=32" />
   </head>
   <body data-page="dashboard" class="lite-site orchard-site orchard-dash">
     <!-- Homepage-Matched Top Header -->
@@ -140,6 +141,15 @@
                   Activate
                 </button>
               </form>
+              <details class="distribution-link" id="discordLinkPanel" hidden>
+                <summary>Link a Discord license</summary>
+                <form id="discordLinkForm" class="distribution-form">
+                  <label for="discordLinkCode">Code from Discord /download</label>
+                  <input id="discordLinkCode" maxlength="24" autocomplete="off" spellcheck="false" required />
+                  <button class="orchard-btn orchard-btn-dark" type="submit">Link account</button>
+                  <p id="discordLinkFeedback" class="distribution-feedback" role="status"></p>
+                </form>
+              </details>
             </div>
           </div>
         </section>
@@ -200,7 +210,7 @@
                     Click to reveal
                   </button>
                 </div>
-                <p class="sora-field-hint">The machine your client is bound to. Automatically binds on first launch.</p>
+                <p class="sora-field-hint">Manage the device you have confirmed for this account.</p>
               </div>
 
               <div class="sora-quick-bar">
@@ -217,9 +227,36 @@
             <section id="panelDownload" data-dash-panel="download" hidden>
               <div class="sora-pane-head">
                 <h2>Downloads</h2>
-                <p>Build and download your personalized Kaity Client JAR for Fabric 1.21.11.</p>
+                <p>Get your personalized Kaity Client for Minecraft 1.21.11.</p>
               </div>
 
+              <p id="bundleAvailability" class="distribution-availability">Fabric 0.19.2 · Java 21 · ZIP bundles coming soon</p>
+              <form id="bundleForm" class="distribution-form" hidden>
+                <div class="distribution-version">
+                  <label for="bundleGameVersion">Minecraft version</label>
+                  <select id="bundleGameVersion" name="minecraftVersion">
+                    <option value="1.21.11">1.21.11 · Supported</option>
+                    <option disabled>Other versions · Unavailable</option>
+                  </select>
+                  <span>Fabric Loader 0.19.2 · Java 21</span>
+                </div>
+                <label class="distribution-drop" id="bundleDrop">
+                  <input id="bundleMod" type="file" accept=".jar,application/java-archive" />
+                  <strong>Drop your mod .jar here</strong>
+                  <span>or click to browse · Max 64 MB</span>
+                </label>
+                <div class="distribution-file" id="bundleFile" hidden>
+                  <div><strong id="bundleFilename"></strong><span id="bundleDetails"></span></div>
+                  <button class="orchard-btn orchard-btn-dark orchard-btn-sm" id="bundleRemove" type="button">Remove</button>
+                </div>
+                <div class="distribution-action">
+                  <button class="orchard-btn orchard-btn-white" id="bundleBuild" type="submit" disabled>Prepare bundle</button>
+                  <a class="orchard-btn orchard-btn-white" id="bundleSave" rel="noreferrer" hidden>Download ZIP</a>
+                </div>
+                <p class="distribution-feedback" id="bundleFeedback" role="status" aria-live="polite"></p>
+              </form>
+              <details id="legacyDownload" open>
+              <summary>Standalone download</summary>
               <div class="sora-field-group">
                 <label class="sora-field-label">Personalized Build</label>
                 <div class="sora-field-box orchard-field-box sora-field-revealable">
@@ -253,10 +290,11 @@
                   </div>
                   <div class="spec-row">
                     <span class="spec-key">3. Open ClickGUI</span>
-                    <span class="spec-val">Auto-binds on first launch. Press Right Shift in-game.</span>
+                    <span class="spec-val">After device authorization, press Right Shift in-game.</span>
                   </div>
                 </div>
               </div>
+              </details>
             </section>
 
             <!-- TAB: SUBSCRIPTION & HWID RESET -->
@@ -295,10 +333,30 @@
                   <button class="orchard-btn orchard-btn-dark orchard-btn-sm" id="accRefreshBtn" type="button">
                     Refresh status
                   </button>
-                  <button class="orchard-btn orchard-btn-dark orchard-btn-sm" id="accResetHwidBtn" type="button">
-                    Reset HWID (7d cooldown)
-                  </button>
                 </div>
+              </div>
+              <div class="distribution-device">
+                <h2>Device Management</h2>
+                <dl class="distribution-status-grid">
+                  <div><dt>HWID status</dt><dd id="deviceStatus">Not registered</dd></div>
+                  <div><dt>Registration date</dt><dd id="deviceRegisteredAt">—</dd></div>
+                  <div><dt>Last successful authentication</dt><dd id="deviceAuthenticatedAt">—</dd></div>
+                  <div><dt>Reset cooldown</dt><dd id="deviceCooldown">—</dd></div>
+                </dl>
+                <p id="manualDeviceHelp" hidden>Launch Minecraft and copy the Kaity registration code from <code>latest.log</code>. Confirm it here, then restart Minecraft.</p>
+                <p id="registrarHelp" hidden><a id="registrarDownload" rel="noopener noreferrer">Download the Python registration utility</a></p>
+                <form class="distribution-form" id="deviceForm" hidden>
+                  <label for="deviceCode">Registration code</label>
+                  <input id="deviceCode" placeholder="KAITY-XXXX-XXXX-XXXX-XXXX" maxlength="25" autocomplete="off" spellcheck="false" />
+                  <label for="devicePassword">Account password</label>
+                  <input id="devicePassword" type="password" autocomplete="current-password" required />
+                  <div class="distribution-action">
+                    <button class="orchard-btn orchard-btn-white" id="deviceRegister" type="submit" value="register">Register device</button>
+                    <button class="orchard-btn orchard-btn-dark" id="accResetHwidBtn" type="submit" value="reset">Reset HWID</button>
+                  </div>
+                </form>
+                <button class="orchard-btn orchard-btn-dark orchard-btn-sm" id="legacyResetHwidBtn" type="button">Reset HWID</button>
+                <p class="distribution-feedback" id="deviceFeedback" role="status" aria-live="polite"></p>
               </div>
             </section>
 
@@ -347,7 +405,7 @@
       </div>
     </main>
 
-    <script src="./app.js?v=30"></script>
+    <script src="./app.js?v=32"></script>
     <script src="./refresh.js?v=30"></script>
   </body>
 </html>

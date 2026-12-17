@@ -1,6 +1,7 @@
 const KAITY_CONFIG = {
   discordInviteUrl: "https://discord.gg/kaityclient",
-  apiBaseUrl: "https://oqkprwdgsoyifckjapcr.supabase.co/functions/v1/kaity-api",
+  apiBaseUrl: document.querySelector('meta[name="kaity-api-base"]')?.content ||
+    "https://oqkprwdgsoyifckjapcr.supabase.co/functions/v1/kaity-api",
 };
 
 const SESSION_STORAGE_KEY = "kaity_web_session_v1";
@@ -819,6 +820,21 @@ function initDashboardPage() {
 
   function renderProfile(data) {
     profileData = data;
+    const manualDistribution = data.distribution?.manual === true;
+    document.getElementById("discordLinkPanel").hidden = !manualDistribution;
+    document.getElementById("bundleForm").hidden = !manualDistribution;
+    document.getElementById("bundleAvailability").hidden = manualDistribution;
+    document.getElementById("deviceForm").hidden = !manualDistribution;
+    document.getElementById("manualDeviceHelp").hidden = !manualDistribution;
+    document.getElementById("legacyResetHwidBtn").hidden = manualDistribution;
+    const standalone = document.getElementById("legacyDownload");
+    standalone.hidden = manualDistribution && data.distribution.standalone === false;
+    if (!manualDistribution) standalone.open = true;
+    const registrarUrl = data?.distribution?.registrationUtilityUrl;
+    const registrar = document.getElementById("registrarDownload");
+    document.getElementById("registrarHelp").hidden = !manualDistribution || !registrarUrl?.startsWith("https://");
+    if (registrarUrl?.startsWith("https://")) registrar.href = registrarUrl;
+    else registrar.removeAttribute("href");
     saveCachedProfile(data);
     const uname = data.user?.username || "Customer";
     const email = data.user?.email || "";
@@ -904,7 +920,15 @@ function initDashboardPage() {
           ? `Active ${planLabel.toLowerCase()} license · Version ${rel.version} · Minecraft ${rel.minecraftVersion}`
           : `Active ${planLabel.toLowerCase()} license · Ready to download`,
       );
-      setElText("overviewPrimaryBtn", "Download client →");
+      setElText("overviewPrimaryBtn", "Open Downloads");
+      const dateLabel = (value) => value ? new Date(value).toLocaleString() : "—";
+      setElText("deviceStatus", binds.length ? "Registered" : "Not registered");
+      setElText("deviceRegisteredAt", dateLabel(binds[0]?.boundAt));
+      setElText("deviceAuthenticatedAt", dateLabel(lic.lastAuthAt));
+      const nextReset = profileData?.distribution?.resetAvailableAt;
+      setElText("deviceCooldown", manualDistribution
+        ? (nextReset && Date.parse(nextReset) > Date.now() ? `Until ${dateLabel(nextReset)}` : "Ready")
+        : "Shown when requesting a reset");
 
       setElText("dlArtifactName", `KaityClient-${uname}.jar`);
       setElText(
@@ -1045,7 +1069,7 @@ function initDashboardPage() {
   document
     .getElementById("overviewPrimaryBtn")
     ?.addEventListener("click", (e) => {
-      if (profileData?.hasActiveLicense) triggerDownload(e.currentTarget);
+      if (profileData?.hasActiveLicense) setTab("download");
       else {
         setTab("overview");
         document.getElementById("redeemKeyInput")?.focus();
@@ -1110,43 +1134,163 @@ function initDashboardPage() {
       btn.disabled = false;
     });
 
-  document
-    .getElementById("accResetHwidBtn")
-    ?.addEventListener("click", async (e) => {
-      const btn = e.currentTarget;
-      const token = await ensureAccessToken();
-      if (!token) {
-        signOut();
-        return;
-      }
-      btn.disabled = true;
-      btn.textContent = "Resetting...";
-      try {
-        const res = await apiRequest("/api/v1/web/hwid/reset", {
-          method: "POST",
-          token,
-          body: JSON.stringify({}),
-        });
-        showBanner(
-          dashStatus,
-          res.data?.message ||
-            (res.ok ? "HWID reset complete." : "Unable to reset HWID."),
-          res.ok ? "ok" : "error",
-        );
-        if (res.ok) await refreshProfile();
-      } catch {
-        showBanner(dashStatus, "Network error while resetting HWID.", "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Reset HWID";
-      }
-    });
+  initDistributionForms(refreshProfile, signOut);
 
   const cachedProfile = loadCachedProfile();
   if (cachedProfile) {
     renderProfile(cachedProfile);
   }
   refreshProfile();
+}
+
+function initDistributionForms(refreshProfile, signOut) {
+  const byId = (id) => document.getElementById(id);
+  const feedback = (element, message, error = false) => {
+    element.textContent = message;
+    element.dataset.error = String(error);
+  };
+  const input = byId("bundleMod");
+  const drop = byId("bundleDrop");
+  const builder = byId("bundleBuild");
+  const save = byId("bundleSave");
+  const remove = byId("bundleRemove");
+  const bundleResult = byId("bundleFeedback");
+  byId("discordLinkForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const control = event.submitter;
+    const input = byId("discordLinkCode");
+    const output = byId("discordLinkFeedback");
+    control.disabled = true;
+    try {
+      const token = await ensureAccessToken();
+      if (!token) return signOut();
+      const result = await apiRequest("/api/v1/web/link-discord", {
+        token, method: "POST", body: JSON.stringify({ code: input.value.trim() }),
+      });
+      feedback(output, result.data.message || "Could not link the account.", !result.ok);
+      if (result.ok) { input.value = ""; await refreshProfile(); }
+    } catch {
+      feedback(output, "Unable to reach Kaity. Try again later.", true);
+    } finally {
+      control.disabled = false;
+    }
+  });
+  let file;
+  let busy = false;
+  function selectFile(selected) {
+    if (busy) return;
+    file = null;
+    save.hidden = true;
+    save.removeAttribute("href");
+    builder.disabled = true;
+    byId("bundleFile").hidden = true;
+    feedback(bundleResult, "");
+    if (!selected) return;
+    if (!/\.jar$/i.test(selected.name) || selected.size < 1 || selected.size > 64 * 1024 * 1024) {
+      input.value = "";
+      feedback(bundleResult, "Choose a .jar file no larger than 64 MB.", true);
+      return;
+    }
+    file = selected;
+    byId("bundleFilename").textContent = file.name;
+    byId("bundleDetails").textContent = `${(file.size / 1024 / 1024).toFixed(2)} MB · Compatibility pending`;
+    byId("bundleFile").hidden = false;
+    builder.disabled = false;
+  }
+  input.addEventListener("change", () => selectFile(input.files[0]));
+  remove.addEventListener("click", () => { input.value = ""; selectFile(); });
+  drop.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    if (!busy) drop.classList.add("is-dragging");
+  });
+  drop.addEventListener("dragleave", () => drop.classList.remove("is-dragging"));
+  drop.addEventListener("drop", (event) => {
+    event.preventDefault();
+    drop.classList.remove("is-dragging");
+    selectFile(event.dataTransfer.files[0]);
+  });
+  byId("bundleForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!file || busy) return;
+    busy = true;
+    builder.disabled = input.disabled = remove.disabled = true;
+    save.hidden = true;
+    feedback(bundleResult, "Preparing secure upload…");
+    try {
+      const token = await ensureAccessToken();
+      if (!token) return signOut();
+      const job = await apiRequest("/api/v1/web/bundle/create", {
+        token, method: "POST",
+        body: JSON.stringify({ fileName: file.name, size: file.size, minecraftVersion: byId("bundleGameVersion").value, fabricVersion: "0.19.2" }),
+      });
+      if (!job.ok) return feedback(bundleResult, job.data.message || "Bundle service unavailable.", true);
+      feedback(bundleResult, "Uploading and validating your Fabric mod…");
+      const workerUrl = new URL(job.data.workerUrl);
+      if (workerUrl.protocol !== "https:") throw new Error("Invalid worker URL");
+      const result = await fetch(workerUrl, {
+        method: "POST", redirect: "error", headers: { Authorization: `Bearer ${job.data.ticket}`, "Content-Type": "application/java-archive" },
+        body: file, signal: AbortSignal.timeout(180000),
+      });
+      if (!result.ok) {
+        const error = await result.json().catch(() => ({}));
+        if (result.status === 422) byId("bundleDetails").textContent = "Compatibility check failed";
+        return feedback(bundleResult, error.message || "Could not process the upload.", true);
+      }
+      const download = await apiRequest("/api/v1/web/bundle/download", {
+        token: await ensureAccessToken(), method: "POST", body: JSON.stringify({ id: job.data.id }),
+      });
+      if (!download.ok) return feedback(bundleResult, download.data.message || "Could not issue the download link.", true);
+      const url = new URL(download.data.downloadUrl);
+      if (url.protocol !== "https:" || ![new URL(KAITY_CONFIG.apiBaseUrl).origin, workerUrl.origin].includes(url.origin)) {
+        throw new Error("Invalid download URL");
+      }
+      byId("bundleDetails").textContent = "Compatible with Minecraft 1.21.11 and Fabric 0.19.2";
+      save.href = url.href;
+      save.download = download.data.fileName;
+      save.hidden = false;
+      feedback(bundleResult, "Bundle ready. The download link expires in two minutes.");
+    } catch {
+      feedback(bundleResult, "Upload interrupted. Try preparing the bundle again.", true);
+    } finally {
+      busy = false;
+      builder.disabled = input.disabled = remove.disabled = false;
+    }
+  });
+  byId("deviceForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    await submitDeviceChange(event.submitter?.value === "reset", true);
+  });
+  byId("legacyResetHwidBtn").addEventListener("click", () => submitDeviceChange(true, false));
+  async function submitDeviceChange(reset, manual) {
+    if (reset && !window.confirm("Reset this device and revoke its current sessions?")) return;
+    const field = byId("devicePassword");
+    const output = byId("deviceFeedback");
+    const code = byId("deviceCode").value.trim();
+    if (!reset && !/^KAITY(?:-[0-9A-HJKMNP-TV-Z]{4}){4}$/i.test(code)) {
+      feedback(output, "Enter the complete code from the Kaity log or registration utility.", true);
+      byId("deviceCode").focus();
+      return;
+    }
+    byId("deviceRegister").disabled = byId("accResetHwidBtn").disabled = byId("legacyResetHwidBtn").disabled = true;
+    feedback(output, manual ? "Confirming your account…" : "Resetting HWID…");
+    try {
+      const token = await ensureAccessToken();
+      if (!token) return signOut();
+      const result = await apiRequest(`/api/v1/web/hwid/${reset ? "reset" : "register"}`, {
+        token, method: "POST", body: JSON.stringify(manual ? { code, password: field.value } : {}),
+      });
+      feedback(output, result.data.message || "Device request failed.", !result.ok);
+      if (result.ok) {
+        byId("deviceCode").value = "";
+        await refreshProfile();
+      }
+    } catch {
+      feedback(output, "The request was interrupted. Check device status and retry if needed.", true);
+    } finally {
+      field.value = "";
+      byId("deviceRegister").disabled = byId("accResetHwidBtn").disabled = byId("legacyResetHwidBtn").disabled = false;
+    }
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
