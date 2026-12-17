@@ -14,7 +14,7 @@
     />
     <link rel="stylesheet" href="./styles.css?v=30" />
     <link rel="stylesheet" href="./refresh.css?v=30" />
-    <link rel="stylesheet" href="./distribution.css?v=32" />
+    <link rel="stylesheet" href="./distribution.css?v=33" />
   </head>
   <body data-page="dashboard" class="lite-site orchard-site orchard-dash">
     <!-- Homepage-Matched Top Header -->
@@ -230,8 +230,12 @@
                 <p>Get your personalized Kaity Client for Minecraft 1.21.11.</p>
               </div>
 
-              <p id="bundleAvailability" class="distribution-availability">Fabric 0.19.2 · Java 21 · ZIP bundles coming soon</p>
-              <form id="bundleForm" class="distribution-form" hidden>
+              <section class="distribution-builder" aria-labelledby="bundleTitle">
+                <h3 id="bundleTitle">Bundle Builder</h3>
+                <p class="distribution-availability">Package your Fabric mod and personalized Kaity Client as two separate JARs in one ZIP.</p>
+                <p id="bundleAvailability" class="distribution-availability">ZIP uploads are coming soon. You can download your Kaity JAR below.</p>
+              <form id="bundleForm">
+              <fieldset id="bundleControls" class="distribution-form" aria-labelledby="bundleTitle" disabled>
                 <div class="distribution-version">
                   <label for="bundleGameVersion">Minecraft version</label>
                   <select id="bundleGameVersion" name="minecraftVersion">
@@ -254,7 +258,9 @@
                   <a class="orchard-btn orchard-btn-white" id="bundleSave" rel="noreferrer" hidden>Download ZIP</a>
                 </div>
                 <p class="distribution-feedback" id="bundleFeedback" role="status" aria-live="polite"></p>
+              </fieldset>
               </form>
+              </section>
               <details id="legacyDownload" open>
               <summary>Standalone download</summary>
               <div class="sora-field-group">
@@ -405,7 +411,7 @@
       </div>
     </main>
 
-    <script src="./app.js?v=32"></script>
+    <script src="./app.js?v=33"></script>
     <script src="./refresh.js?v=30"></script>
   </body>
 </html>

@@ -822,7 +822,7 @@ function initDashboardPage() {
     profileData = data;
     const manualDistribution = data.distribution?.manual === true;
     document.getElementById("discordLinkPanel").hidden = !manualDistribution;
-    document.getElementById("bundleForm").hidden = !manualDistribution;
+    document.getElementById("bundleControls").disabled = !manualDistribution;
     document.getElementById("bundleAvailability").hidden = manualDistribution;
     document.getElementById("deviceForm").hidden = !manualDistribution;
     document.getElementById("manualDeviceHelp").hidden = !manualDistribution;
@@ -1150,6 +1150,7 @@ function initDistributionForms(refreshProfile, signOut) {
     element.dataset.error = String(error);
   };
   const input = byId("bundleMod");
+  const controls = byId("bundleControls");
   const drop = byId("bundleDrop");
   const builder = byId("bundleBuild");
   const save = byId("bundleSave");
@@ -1178,7 +1179,7 @@ function initDistributionForms(refreshProfile, signOut) {
   let file;
   let busy = false;
   function selectFile(selected) {
-    if (busy) return;
+    if (busy || controls.disabled) return;
     file = null;
     save.hidden = true;
     save.removeAttribute("href");
@@ -1201,7 +1202,7 @@ function initDistributionForms(refreshProfile, signOut) {
   remove.addEventListener("click", () => { input.value = ""; selectFile(); });
   drop.addEventListener("dragover", (event) => {
     event.preventDefault();
-    if (!busy) drop.classList.add("is-dragging");
+    if (!busy && !controls.disabled) drop.classList.add("is-dragging");
   });
   drop.addEventListener("dragleave", () => drop.classList.remove("is-dragging"));
   drop.addEventListener("drop", (event) => {
@@ -1211,7 +1212,7 @@ function initDistributionForms(refreshProfile, signOut) {
   });
   byId("bundleForm").addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!file || busy) return;
+    if (!file || busy || controls.disabled) return;
     busy = true;
     builder.disabled = input.disabled = remove.disabled = true;
     save.hidden = true;

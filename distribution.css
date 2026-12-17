@@ -7,6 +7,13 @@
 .distribution-version span, .distribution-drop span, .distribution-file span, .distribution-device p,
 .distribution-status-grid dt { color: #b0b0b8; font-size: .875rem; }
 .distribution-availability { color: #b0b0b8; font-size: .875rem; }
+.distribution-builder { padding: 20px; margin-bottom: 20px; border: 1px solid #333338; border-radius: 12px; }
+.distribution-builder h3 { margin: 0 0 8px; }
+.distribution-builder fieldset { min-width: 0; padding: 0; border: 0; margin: 18px 0 0; }
+.distribution-builder fieldset:disabled .distribution-drop,
+.distribution-builder fieldset:disabled .distribution-drop input { cursor: default; }
+.distribution-builder fieldset:disabled .distribution-drop:hover { background: #19191d; border-color: #575760; }
+.distribution-builder fieldset:disabled .distribution-feedback:empty { display: none; }
 .distribution-drop {
   position: relative; display: grid; min-height: 175px; align-content: center; justify-items: center;
   gap: 8px; text-align: center; padding: 24px; border: 1px dashed #575760;
