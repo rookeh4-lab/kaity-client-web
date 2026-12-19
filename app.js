@@ -923,6 +923,8 @@ function initDashboardPage() {
       setElText("overviewPrimaryBtn", "Open Downloads");
       const dateLabel = (value) => value ? new Date(value).toLocaleString() : "—";
       setElText("deviceStatus", binds.length ? "Registered" : "Not registered");
+      setElText("deviceStatusPill", binds.length ? "REGISTERED" : "NOT REGISTERED");
+      setElText("deviceHwidSummary", binds.length ? `${binds[0].hwidDisplay} is authorized for this account.` : "Not registered yet. Register from your Minecraft log or utility.");
       setElText("deviceRegisteredAt", dateLabel(binds[0]?.boundAt));
       setElText("deviceAuthenticatedAt", dateLabel(lic.lastAuthAt));
       const nextReset = profileData?.distribution?.resetAvailableAt;

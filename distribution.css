@@ -32,6 +32,21 @@
 .distribution-feedback[data-error="true"] { color: #ffadaa; }
 .distribution-device { border-top: 1px solid #333338; padding-top: 24px; margin-top: 28px; }
 .distribution-device h2 { margin-bottom: 18px; }
+.device-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.device-heading h2 { margin: 0 0 4px; }
+.device-heading p { margin: 0; color: #a9a9b3; }
+.device-heading-icon { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #5567a8; border-radius: 10px; color: #b7c4ff; background: #1b2140; font-size: 22px; }
+.hwid-primary-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px; border: 1px solid #3a4054; border-radius: 14px; background: linear-gradient(120deg, #171a25, #111319); margin-bottom: 18px; }
+.hwid-primary-card p { margin: 6px 0 0; color: #a9a9b3; }
+.hwid-status-pill { white-space: nowrap; padding: 7px 10px; border: 1px solid #4c5d9f; border-radius: 999px; color: #c6d1ff; font-size: 11px; letter-spacing: .08em; }
+.hwid-help-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.hwid-steps, .hwid-extractor { padding: 20px; border: 1px solid #333338; border-radius: 14px; background: #15161c; }
+.hwid-steps h3, .hwid-extractor h3 { margin: 0 0 14px; }
+.hwid-steps ol { display: grid; gap: 14px; margin: 0; padding-left: 24px; }
+.hwid-steps li { padding-left: 4px; color: #d8d8df; }
+.hwid-steps li::marker { color: #9aaeff; font-weight: 700; }
+.hwid-steps span { display: block; margin-top: 3px; color: #9c9ca7; font-size: .875rem; }
+.hwid-extractor p { color: #a9a9b3; font-size: .875rem; }
 .distribution-device form { max-width: 32rem; }
 .hwid-drop { display: grid; gap: 5px; max-width: 32rem; margin: 18px 0; padding: 18px; border: 1px dashed #575760; border-radius: 10px; background: #19191d; cursor: pointer; }
 .hwid-drop span { color: #b0b0b8; font-size: .875rem; }
@@ -46,5 +61,7 @@
 @media (max-width: 560px) {
   .distribution-version { grid-template-columns: 1fr; gap: 8px; }
   .distribution-status-grid { grid-template-columns: 1fr; }
+  .hwid-help-grid { grid-template-columns: 1fr; }
+  .hwid-primary-card { align-items: flex-start; flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) { .distribution-drop { transition: none; } }

@@ -343,15 +343,16 @@
                 </div>
               </div>
               <div class="distribution-device">
-                <h2>Device Management</h2>
+                <div class="device-heading"><span class="device-heading-icon">⌕</span><div><h2>HWID Management</h2><p>Manage the authorized device for your Kaity Client.</p></div></div>
+                <div class="hwid-primary-card"><div><strong>Your Hardware ID</strong><p id="deviceHwidSummary">Not registered yet. Register from your Minecraft log or utility.</p></div><span class="hwid-status-pill" id="deviceStatusPill">NOT REGISTERED</span></div>
                 <dl class="distribution-status-grid">
                   <div><dt>HWID status</dt><dd id="deviceStatus">Not registered</dd></div>
                   <div><dt>Registration date</dt><dd id="deviceRegisteredAt">—</dd></div>
                   <div><dt>Last successful authentication</dt><dd id="deviceAuthenticatedAt">—</dd></div>
                   <div><dt>Reset cooldown</dt><dd id="deviceCooldown">—</dd></div>
                 </dl>
+                <div class="hwid-help-grid"><div class="hwid-steps"><h3>How to get your HWID</h3><ol><li><b>Download the client</b><span>Use the browser Mod Integrator.</span></li><li><b>Launch Minecraft</b><span>The registration code is printed to latest.log.</span></li><li><b>Open this tab</b><span>Paste the code and confirm your password.</span></li></ol></div><div class="hwid-extractor"><h3>Auto Extractor</h3><p>Drop <code>latest.log</code> here and we’ll find the registration code locally.</p><label class="hwid-drop" for="deviceLogInput"><strong>Drop log file here</strong><span>or click to browse</span><input id="deviceLogInput" type="file" accept=".log,text/plain" /></label></div></div>
                 <p id="manualDeviceHelp" hidden>Launch Minecraft and copy the Kaity registration code from <code>latest.log</code>. Confirm it here, then restart Minecraft.</p>
-                <label class="hwid-drop" for="deviceLogInput"><strong>Auto-extract from latest.log</strong><span>Drop or select your Minecraft log; it stays on this device.</span><input id="deviceLogInput" type="file" accept=".log,text/plain" /></label>
                 <p id="registrarHelp" hidden><a id="registrarDownload" rel="noopener noreferrer">Download the Python registration utility</a></p>
                 <form class="distribution-form" id="deviceForm" hidden>
                   <label for="deviceCode">Registration code</label>
