@@ -262,7 +262,7 @@
               </fieldset>
               </form>
               </section>
-              <details id="legacyDownload" open>
+              <details id="legacyDownload" hidden>
               <summary>Standalone download</summary>
               <div class="sora-field-group">
                 <label class="sora-field-label">Personalized Build</label>
@@ -351,6 +351,7 @@
                   <div><dt>Reset cooldown</dt><dd id="deviceCooldown">—</dd></div>
                 </dl>
                 <p id="manualDeviceHelp" hidden>Launch Minecraft and copy the Kaity registration code from <code>latest.log</code>. Confirm it here, then restart Minecraft.</p>
+                <label class="hwid-drop" for="deviceLogInput"><strong>Auto-extract from latest.log</strong><span>Drop or select your Minecraft log; it stays on this device.</span><input id="deviceLogInput" type="file" accept=".log,text/plain" /></label>
                 <p id="registrarHelp" hidden><a id="registrarDownload" rel="noopener noreferrer">Download the Python registration utility</a></p>
                 <form class="distribution-form" id="deviceForm" hidden>
                   <label for="deviceCode">Registration code</label>

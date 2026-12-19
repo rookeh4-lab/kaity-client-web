@@ -1262,6 +1262,25 @@ function initDistributionForms(refreshProfile, signOut) {
     await submitDeviceChange(event.submitter?.value === "reset", true);
   });
   byId("legacyResetHwidBtn").addEventListener("click", () => submitDeviceChange(true, false));
+  byId("deviceLogInput")?.addEventListener("change", async (event) => {
+    const file = event.currentTarget.files?.[0];
+    if (!file) return;
+    const output = byId("deviceFeedback");
+    try {
+      const text = await file.text();
+      const match = text.match(/(?:Registration code|HWID)\s*:\s*(KAITY(?:-[0-9A-HJKMNP-TV-Z]{4}){4})/i);
+      if (!match) {
+        feedback(output, "No Kaity registration code was found in that log.", true);
+        return;
+      }
+      byId("deviceCode").value = match[1].toUpperCase();
+      feedback(output, "Code found. Enter your password and select Register device.");
+    } catch {
+      feedback(output, "Could not read that log file.", true);
+    } finally {
+      event.currentTarget.value = "";
+    }
+  });
   async function submitDeviceChange(reset, manual) {
     if (reset && !window.confirm("Reset this device and revoke its current sessions?")) return;
     const field = byId("devicePassword");

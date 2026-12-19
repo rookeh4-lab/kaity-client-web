@@ -33,6 +33,9 @@
 .distribution-device { border-top: 1px solid #333338; padding-top: 24px; margin-top: 28px; }
 .distribution-device h2 { margin-bottom: 18px; }
 .distribution-device form { max-width: 32rem; }
+.hwid-drop { display: grid; gap: 5px; max-width: 32rem; margin: 18px 0; padding: 18px; border: 1px dashed #575760; border-radius: 10px; background: #19191d; cursor: pointer; }
+.hwid-drop span { color: #b0b0b8; font-size: .875rem; }
+.hwid-drop input { margin-top: 8px; }
 #deviceFeedback { margin-top: 12px; }
 .distribution-status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .distribution-status-grid dd { margin: 5px 0 0; }
